@@ -40,7 +40,7 @@ export default function MiniGame({ puzzleNumber, date, puzzle: groupPuzzle, prev
   });
 
   const [cursor, setCursor] = useState<Cell>(entries[0].cells[0]);
-  const [direction, setDirection] = useState<Direction>('across');
+  const [direction, setDirection] = useState<Direction>(entries[0].direction);
   const [seconds, setSeconds] = useState(state.elapsedSeconds);
   const [wrong, setWrong] = useState<Cell[]>([]);
   const { message, say } = useGameMessage();
@@ -82,6 +82,7 @@ export default function MiniGame({ puzzleNumber, date, puzzle: groupPuzzle, prev
         if (state.letters[r][c] !== EMPTY) update((s) => setLetter(s, puzzle, cursor, EMPTY));
         else if (idx > 0) {
           const prev = active.cells[idx - 1];
+          setDirection(active.direction);
           setCursor(prev);
           update((s) => setLetter(s, puzzle, prev, EMPTY));
         }
@@ -96,7 +97,10 @@ export default function MiniGame({ puzzleNumber, date, puzzle: groupPuzzle, prev
       // Avança a la següent casella buida de la paraula (o a la següent).
       const after = active.cells.slice(idx + 1);
       const nextCell = after.find(([r, c]) => state.letters[r][c] === EMPTY) ?? after[0];
-      if (nextCell) setCursor(nextCell);
+      if (nextCell) {
+        setDirection(active.direction); // segueix el sentit de la paraula, també si la casella nova en creua una altra
+        setCursor(nextCell);
+      }
     },
     [status, active, cursor, state, update, puzzle, seconds, moveEntry, say],
   );
