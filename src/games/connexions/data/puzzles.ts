@@ -377,178 +377,162 @@ const MORE: readonly ConnexionsPuzzle[] = [
   },
   {
     groups: [
-      { level: 0, title: 'A la cuina', words: ['OLLA', 'CASSOLA', 'PAELLA', 'COLADOR'] },
-      { level: 1, title: 'Coberts', words: ['GANIVET', 'FORQUILLA', 'CULLERA', 'PALETES'] },
-      { level: 2, title: 'Vaixella', words: ['PLAT', 'TASSA', 'GOT', 'GERRA'] },
+      { level: 0, title: 'Peces d’escacs', words: ['TORRE', 'ALFIL', 'PEÓ', 'REINA'] },
+      { level: 1, title: 'Cartes de la baralla', words: ['REI', 'CAVALL', 'SOTA', 'AS'] },
+      { level: 2, title: 'Parts d’una església', words: ['NAU', 'CAMPANAR', 'CLAUSTRE', 'ABSIS'] },
       {
         level: 3,
-        title: 'Comencen per CAP-',
-        words: ['CAPGROS', 'CAPVESPRE', 'CAPBUSSAR', 'CAPICUA'],
+        title: 'Comencen per un animal',
+        words: ['RATLLA', 'VACANT', 'GATZARA', 'PORCELLANA'],
       },
     ],
   },
   {
     groups: [
-      { level: 0, title: 'Fruits vermells', words: ['CIRERA', 'MADUIXA', 'GERD', 'MAGRANA'] },
-      { level: 1, title: 'Fruita d’estiu', words: ['MELÓ', 'SÍNDRIA', 'PRÉSSEC', 'ALBERCOC'] },
-      { level: 2, title: 'Cítrics', words: ['LLIMONA', 'TARONJA', 'MANDARINA', 'POMELO'] },
+      { level: 0, title: 'Fruits secs', words: ['AMETLLA', 'AVELLANA', 'NOU', 'PINYÓ'] },
+      {
+        level: 1,
+        title: 'Típic de la Castanyada',
+        words: ['PANELLET', 'MONIATO', 'CASTANYA', 'MOSCATELL'],
+      },
+      { level: 2, title: 'Cognoms catalans', words: ['FERRER', 'SOLER', 'SERRA', 'PUIG'] },
       {
         level: 3,
-        title: 'Comencen per BEN-',
-        words: ['BENESTAR', 'BENVINGUDA', 'BENAURAT', 'BENEFICI'],
+        title: 'Comencen per una nota musical',
+        words: ['MIRALL', 'FAROLA', 'SIRENA', 'DOMINÓ'],
       },
     ],
   },
   {
     groups: [
-      { level: 0, title: 'Salut', words: ['METGE', 'INFERMER', 'DENTISTA', 'FARMACÈUTIC'] },
-      { level: 1, title: 'Oficis antics', words: ['SABATER', 'FERRER', 'TEIXIDOR', 'BOTER'] },
-      { level: 2, title: 'A l’escola', words: ['MESTRE', 'DIRECTOR', 'CONSERGE', 'BIDELL'] },
-      { level: 3, title: 'Comencen per MAL-', words: ['MALSON', 'MALENTÈS', 'MALTEMPS', 'MALEÏT'] },
+      { level: 0, title: 'Parts de la cara', words: ['FRONT', 'GALTA', 'BARBA', 'CELLA'] },
+      { level: 1, title: 'Parts d’una muntanya', words: ['CIM', 'VESSANT', 'COLL', 'PEU'] },
+      { level: 2, title: 'Parts del cos', words: ['GENOLL', 'COLZE', 'ESPATLLA', 'BRAÇ'] },
+      {
+        level: 3,
+        title: 'Amaguen la paraula ART',
+        words: ['PARTIT', 'CARTERA', 'MARTELL', 'BARTOMEU'],
+      },
     ],
   },
   {
     groups: [
-      { level: 0, title: 'Esmorzar', words: ['CAFÈ', 'CROISSANT', 'TORRADA', 'XOCOLATA'] },
-      { level: 1, title: 'Postres', words: ['FLAM', 'GELAT', 'PASTÍS', 'NATILLES'] },
-      { level: 2, title: 'Begudes', words: ['AIGUA', 'SUC', 'LLET', 'REFRESC'] },
+      { level: 0, title: 'Esmorzar', words: ['CROISSANT', 'TORRADA', 'CAFÈ', 'LLET'] },
+      { level: 1, title: 'Begudes', words: ['AIGUA', 'REFRESC', 'CERVESA', 'VI'] },
+      { level: 2, title: 'Postres', words: ['FLAM', 'GELAT', 'PASTÍS', 'NATILLES'] },
       { level: 3, title: 'Amaguen un número', words: ['SETMANA', 'DEURE', 'ESTRES', 'CENTENAR'] },
     ],
   },
   {
     groups: [
-      { level: 0, title: 'Gèneres de cinema', words: ['TERROR', 'COMÈDIA', 'WÈSTERN', 'DRAMA'] },
-      { level: 1, title: 'En una pel·lícula', words: ['GUIÓ', 'MUNTATGE', 'ESCENA', 'FOTOGRAMA'] },
-      { level: 2, title: 'Premis', words: ['OSCAR', 'GOYA', 'GAUDÍ', 'CÈSAR'] },
+      { level: 0, title: 'Gèneres de cinema', words: ['TERROR', 'COMÈDIA', 'WESTERN', 'MUSICAL'] },
+      { level: 1, title: 'Premis de cinema', words: ['ÒSCAR', 'GAUDÍ', 'CÉSAR', 'BAFTA'] },
+      { level: 2, title: 'Pintors', words: ['DALÍ', 'MIRÓ', 'PICASSO', 'GOYA'] },
       {
         level: 3,
-        title: 'Comencen per SUB-',
-        words: ['SUBMARÍ', 'SUBTÍTOL', 'SUBSTITUT', 'SUBALTERN'],
+        title: 'Es llegeixen igual del dret i del revés',
+        words: ['RADAR', 'OSSO', 'ANNA', 'ARA'],
       },
     ],
   },
   {
     groups: [
-      { level: 0, title: 'A l’escriptori', words: ['LLAPIS', 'GOMA', 'REGLE', 'TISORES'] },
-      {
-        level: 1,
-        title: 'Assignatures',
-        words: ['MATEMÀTIQUES', 'HISTÒRIA', 'GEOGRAFIA', 'LLENGUA'],
-      },
-      { level: 2, title: 'Figures', words: ['CERCLE', 'TRIANGLE', 'QUADRAT', 'ROMBE'] },
+      { level: 0, title: 'Idiomes', words: ['RUS', 'ÀRAB', 'FRANCÈS', 'ANGLÈS'] },
+      { level: 1, title: 'Tipus de pa', words: ['BARRA', 'INTEGRAL', 'MOTLLE', 'PAGÈS'] },
+      { level: 2, title: 'Cognoms habituals', words: ['FERRER', 'SOLER', 'CATALÀ', 'ALEMANY'] },
       {
         level: 3,
-        title: 'Comencen per AUTO-',
-        words: ['AUTOBÚS', 'AUTOPISTA', 'AUTORETRAT', 'AUTOMÀTIC'],
+        title: 'Comencen per una part del cos',
+        words: ['COLLAR', 'CAPSA', 'MANETA', 'GENOLLERA'],
       },
     ],
   },
   {
     groups: [
-      {
-        level: 0,
-        title: 'Transport públic',
-        words: ['METRO', 'TRAMVIA', 'AUTOCAR', 'FERROCARRIL'],
-      },
-      { level: 1, title: 'A la carretera', words: ['SEMÀFOR', 'ROTONDA', 'STOP', 'PEATGE'] },
-      { level: 2, title: 'Parts d’un cotxe', words: ['VOLANT', 'MOTOR', 'RODA', 'PARAXOCS'] },
+      { level: 0, title: 'Transport públic', words: ['AUTOBÚS', 'METRO', 'TRAM', 'FUNICULAR'] },
+      { level: 1, title: 'Marques de cotxe', words: ['SEAT', 'OPEL', 'FIAT', 'RENAULT'] },
+      { level: 2, title: 'Parts d’un cotxe', words: ['VOLANT', 'MOTOR', 'FRE', 'CLAXON'] },
       {
         level: 3,
-        title: 'Comencen per EXTRA-',
-        words: ['EXTRAORDINARI', 'EXTRAPLA', 'EXTRATERRESTRE', 'EXTRACTE'],
+        title: 'Comencen per un color',
+        words: ['ROSARI', 'VERDURA', 'BLANCOR', 'TARONJADA'],
       },
     ],
   },
   {
     groups: [
-      { level: 0, title: 'Joguines', words: ['PILOTA', 'NINA', 'PATINET', 'PEÇA'] },
-      { level: 1, title: 'Jocs de taula', words: ['PARXÍS', 'OCA', 'DAMES', 'ESCACS'] },
-      { level: 2, title: 'Jocs de cartes', words: ['TRUC', 'MUS', 'BRISCA', 'POQUER'] },
-      {
-        level: 3,
-        title: 'Comencen per MATA-',
-        words: ['MATAFOC', 'MATARATES', 'MATAMOSQUES', 'MATADOR'],
-      },
+      { level: 0, title: 'Jocs de cartes', words: ['TRUC', 'MUS', 'BRISCA', 'POQUER'] },
+      { level: 1, title: 'Jocs de taula', words: ['PARXÍS', 'DAMES', 'ESCACS', 'DOMINÓ'] },
+      { level: 2, title: 'Ocells', words: ['OCA', 'CIGONYA', 'GAVINA', 'FALCÓ'] },
+      { level: 3, title: 'Contenen la lletra Ç', words: ['PEÇA', 'CALÇOT', 'ABRAÇADA', 'ESTRUÇ'] },
     ],
   },
   {
     groups: [
-      {
-        level: 0,
-        title: 'Esports d’hivern',
-        words: ['ESQUÍ', 'SNOWBOARD', 'PATINATGE', 'BOBSLEIGH'],
-      },
+      { level: 0, title: 'Esports d’hivern', words: ['ESQUÍ', 'CURLING', 'BIATLÓ', 'TRINEU'] },
       { level: 1, title: 'Roba d’abric', words: ['BUFANDA', 'GUANTS', 'GORRA', 'ABRIC'] },
-      { level: 2, title: 'Fred', words: ['GEBRE', 'NEU', 'GEL', 'CALAMARSA'] },
-      {
-        level: 3,
-        title: 'Comencen per CAMP-',
-        words: ['CAMPANA', 'CAMPIONAT', 'CAMPAMENT', 'CAMPESTRE'],
-      },
+      { level: 2, title: 'Fenòmens del fred', words: ['GEBRE', 'NEU', 'GEL', 'CALAMARSA'] },
+      { level: 3, title: '___ de neu', words: ['FLOC', 'BOLA', 'HOME', 'CANÓ'] },
     ],
   },
   {
     groups: [
-      { level: 0, title: 'Rapinyaires', words: ['ÀGUILA', 'FALCÓ', 'VOLTOR', 'GAVILÀ'] },
-      { level: 1, title: 'Ocells marins', words: ['GAVINA', 'PELICÀ', 'CORMORÀ', 'ALBATROS'] },
-      { level: 2, title: 'Ocells de corral', words: ['GALLINA', 'POLLASTRE', 'GALL', 'OCA'] },
-      {
-        level: 3,
-        title: 'Comencen per PICA-',
-        words: ['PICAPEDRER', 'PICAPORT', 'PICADURA', 'PICADOR'],
-      },
+      { level: 0, title: 'Rapinyaires', words: ['ÀGUILA', 'FALCÓ', 'VOLTOR', 'XOT'] },
+      { level: 1, title: 'Ocells marins', words: ['GAVINA', 'ALBATROS', 'CORMORÀ', 'PINGÜÍ'] },
+      { level: 2, title: 'Ocells de corral', words: ['GALLINA', 'PAVO', 'GALL', 'ÀNEC'] },
+      { level: 3, title: 'Al cel de nit', words: ['ESTRELLA', 'LLUNA', 'COMETA', 'PLANETA'] },
     ],
   },
   {
     groups: [
-      {
-        level: 0,
-        title: 'Comunitats autònomes',
-        words: ['CATALUNYA', 'ANDALUSIA', 'GALÍCIA', 'ARAGÓ'],
-      },
+      { level: 0, title: 'Mars', words: ['EGEU', 'CARIB', 'MORT', 'ADRIÀTIC'] },
       {
         level: 1,
         title: 'Illes de la Mediterrània',
-        words: ['CÒRSEGA', 'SARDENYA', 'SICÍLIA', 'XIPRE'],
+        words: ['XIPRE', 'CÒRSEGA', 'CRETA', 'MALTA'],
       },
-      { level: 2, title: 'Mars', words: ['CANTÀBRIC', 'ADRIÀTIC', 'EGEU', 'JÒNIC'] },
+      {
+        level: 2,
+        title: 'Comunitats autònomes',
+        words: ['GALÍCIA', 'NAVARRA', 'MÚRCIA', 'CANTÀBRIA'],
+      },
       {
         level: 3,
-        title: 'Comencen per MAR-',
-        words: ['MARGARIDA', 'MARINADA', 'MARTELL', 'MARMOTA'],
+        title: 'Antics territoris de la Corona d’Aragó',
+        words: ['ARAGÓ', 'VALÈNCIA', 'NÀPOLS', 'SARDENYA'],
       },
     ],
   },
   {
     groups: [
-      { level: 0, title: 'Embotits', words: ['BOTIFARRA', 'LLONGANISSA', 'FUET', 'SOBRASSADA'] },
-      { level: 1, title: 'Salses', words: ['ALLIOLI', 'ROMESCO', 'SAMFAINA', 'PICADA'] },
-      { level: 2, title: 'Sopes', words: ['ESCUDELLA', 'GASPATXO', 'CONSOMÉ', 'SOPA'] },
+      { level: 0, title: 'Embotits', words: ['LLONGANISSA', 'FUET', 'SOBRASSADA', 'XORIÇ'] },
+      { level: 1, title: 'Sopes i brous', words: ['SOPA', 'CALDO', 'ESCUDELLA', 'GASPATXO'] },
+      { level: 2, title: 'Salses', words: ['ALLIOLI', 'BEIXAMEL', 'MAIONESA', 'VINAGRETA'] },
+      { level: 3, title: 'A la calçotada', words: ['CALÇOT', 'ROMESCU', 'BOTIFARRA', 'BRASA'] },
+    ],
+  },
+  {
+    groups: [
+      {
+        level: 0,
+        title: 'Parts d’un ordinador',
+        words: ['TECLAT', 'PANTALLA', 'TORRE', 'ALTAVEU'],
+      },
+      { level: 1, title: 'Animals petits', words: ['RATOLÍ', 'ESQUIROL', 'GRILL', 'TOPO'] },
+      { level: 2, title: 'A internet', words: ['ENLLAÇ', 'CORREU', 'PÀGINA', 'XARXA'] },
       {
         level: 3,
-        title: 'Comencen per CARN-',
-        words: ['CARNAVAL', 'CARNISSER', 'CARNET', 'CARNÍVOR'],
+        title: 'Sinònims de mentida',
+        words: ['BOLA', 'FARSA', 'FALSEDAT', 'ENDINYA'],
       },
     ],
   },
   {
     groups: [
-      { level: 0, title: 'Dispositius', words: ['MÒBIL', 'TAULETA', 'ORDINADOR', 'CÀMERA'] },
-      { level: 1, title: 'Parts d’un ordinador', words: ['TECLAT', 'PANTALLA', 'DISC', 'ALTAVEU'] },
-      { level: 2, title: 'A internet', words: ['CORREU', 'ENLLAÇ', 'NAVEGADOR', 'CONTRASENYA'] },
-      {
-        level: 3,
-        title: 'Comencen per TELE-',
-        words: ['TELÈFON', 'TELEVISIÓ', 'TELESCOPI', 'TELEFÈRIC'],
-      },
-    ],
-  },
-  {
-    groups: [
-      { level: 0, title: 'Insectes', words: ['FORMIGA', 'ABELLA', 'MOSCA', 'VESPA'] },
-      { level: 1, title: 'Aràcnids', words: ['ARANYA', 'ESCORPÍ', 'ÀCAR', 'PAPARRA'] },
-      { level: 2, title: 'Rèptils', words: ['SERP', 'LLANGARDAIX', 'TORTUGA', 'CAMALEÓ'] },
-      { level: 3, title: 'Comencen per COLL-', words: ['COLLAR', 'COLLITA', 'COLLIR', 'COLLADA'] },
+      { level: 0, title: 'Insectes', words: ['ABELLA', 'FORMIGA', 'MOSQUIT', 'VESPA'] },
+      { level: 1, title: 'Marisc', words: ['GAMBA', 'MUSCLE', 'ESCAMARLÀ', 'CIGALA'] },
+      { level: 2, title: 'Rèptils', words: ['SERP', 'TORTUGA', 'CAMALEÓ', 'LLANGARDAIX'] },
+      { level: 3, title: 'Horòscop', words: ['CRANC', 'ESCORPÍ', 'BESSONS', 'BALANÇA'] },
     ],
   },
 ];

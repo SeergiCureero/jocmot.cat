@@ -196,10 +196,10 @@ const HARDER: readonly MiniPuzzle[] = [
  */
 const MORE: readonly MiniPuzzle[] = [
   {
-    grid: ['SOM#OCA', '#N##L#L', '#AVUI#L', 'B##L##S', 'O#ALTA#', 'I#R##R#', 'GAT#CAP'],
+    grid: ['SON#OCA', '#N##L#L', '#AVUI#L', 'B##L##S', 'O#ALTA#', 'I#R##R#', 'GAT#CAP'],
     clues: {
       across: {
-        1: 'Capacitat de dormir',
+        1: 'Ganes de dormir',
         3: 'Ocell de corral que fa «gruix»',
         5: 'Aquest dia',
         8: 'Contrari de baixa',
@@ -328,7 +328,7 @@ const MORE: readonly MiniPuzzle[] = [
         1: 'Conjunt de soldats',
         5: 'Regla',
         7: 'Per volar',
-        8: 'Capacitat de dormir',
+        8: 'Nosaltres ___ (verb ser)',
         10: 'Torrent',
         11: 'Fil gruixut',
       },
