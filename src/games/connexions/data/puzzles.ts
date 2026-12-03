@@ -54,7 +54,7 @@ const FIRST: readonly ConnexionsPuzzle[] = [
   {
     groups: [
       { level: 0, title: 'Estacions de l’any', words: ['PRIMAVERA', 'ESTIU', 'TARDOR', 'HIVERN'] },
-      { level: 1, title: 'Eines', words: ['MARTELL', 'SERRA', 'TORNAVÍS', 'ALICATS'] },
+      { level: 1, title: 'Eines', words: ['MARTELL', 'SERRA', 'TORNAVÍS', 'ALICATES'] },
       { level: 2, title: 'Comarques', words: ['OSONA', 'GARROTXA', 'PRIORAT', 'ANOIA'] },
       { level: 3, title: '___ de mar', words: ['CAVALLET', 'ESTRELLA', 'ERIÇÓ', 'LLOP'] },
     ],
@@ -266,8 +266,8 @@ const MORE: readonly ConnexionsPuzzle[] = [
   {
     groups: [
       { level: 0, title: 'Parts d’una casa', words: ['SALA', 'CUINA', 'BANY', 'BALCÓ'] },
-      { level: 1, title: 'Mobles', words: ['ARMARI', 'CADIRA', 'SOFÀ', 'CAIXONER'] },
-      { level: 2, title: 'Electrodomèstics', words: ['NEVERA', 'FORN', 'LLAVADORA', 'TOSTADORA'] },
+      { level: 1, title: 'Mobles', words: ['ARMARI', 'CADIRA', 'SOFÀ', 'CALAIXERA'] },
+      { level: 2, title: 'Electrodomèstics', words: ['NEVERA', 'FORN', 'LLAVADORA', 'TORRADORA'] },
       {
         level: 3,
         title: 'Comencen per TIRA-',
@@ -294,7 +294,7 @@ const MORE: readonly ConnexionsPuzzle[] = [
   {
     groups: [
       { level: 0, title: 'Capitals europees', words: ['LISBOA', 'ROMA', 'BERLÍN', 'VIENA'] },
-      { level: 1, title: 'Monedes', words: ['EURO', 'DÒLAR', 'LLIURA', 'YEN'] },
+      { level: 1, title: 'Monedes', words: ['EURO', 'DÒLAR', 'LLIURA', 'IEN'] },
       { level: 2, title: 'Idiomes', words: ['CATALÀ', 'ANGLÈS', 'ALEMANY', 'RUS'] },
       {
         level: 3,
@@ -318,11 +318,11 @@ const MORE: readonly ConnexionsPuzzle[] = [
   {
     groups: [
       { level: 0, title: 'Animals de granja', words: ['VACA', 'PORC', 'OVELLA', 'GALLINA'] },
-      { level: 1, title: 'Sons d’animals', words: ['UDOLAR', 'RAGLAR', 'MIAGOLAR', 'GRUNYIR'] },
+      { level: 1, title: 'Sons d’animals', words: ['UDOLAR', 'BRAMAR', 'MIAGOLAR', 'GRUNYIR'] },
       {
         level: 2,
         title: 'On viuen els animals',
-        words: ['COLMENA', 'FORMIGUER', 'NIU', 'GOSSERA'],
+        words: ['ARNA', 'FORMIGUER', 'NIU', 'GOSSERA'],
       },
       {
         level: 3,
@@ -358,8 +358,8 @@ const MORE: readonly ConnexionsPuzzle[] = [
   {
     groups: [
       { level: 0, title: 'Parts d’un arbre', words: ['ARREL', 'TRONC', 'BRANCA', 'FULLA'] },
-      { level: 1, title: 'Parts d’un ocell', words: ['BEC', 'ALA', 'CUA', 'PLUMA'] },
-      { level: 2, title: 'Parts d’una flor', words: ['PÈTAL', 'TIGE', 'SÈPAL', 'ESTAMBRE'] },
+      { level: 1, title: 'Parts d’un ocell', words: ['BEC', 'ALA', 'CUA', 'PLOMA'] },
+      { level: 2, title: 'Parts d’una flor', words: ['PÈTAL', 'TIJA', 'SÈPAL', 'ESTAM'] },
       { level: 3, title: 'Parts d’un llibre', words: ['PORTADA', 'CAPÍTOL', 'ÍNDEX', 'PRÒLEG'] },
     ],
   },
@@ -379,7 +379,7 @@ const MORE: readonly ConnexionsPuzzle[] = [
     groups: [
       { level: 0, title: 'A la cuina', words: ['OLLA', 'CASSOLA', 'PAELLA', 'COLADOR'] },
       { level: 1, title: 'Coberts', words: ['GANIVET', 'FORQUILLA', 'CULLERA', 'PALETES'] },
-      { level: 2, title: 'Vaixella', words: ['PLAT', 'TASSA', 'GOT', 'JARRA'] },
+      { level: 2, title: 'Vaixella', words: ['PLAT', 'TASSA', 'GOT', 'GERRA'] },
       {
         level: 3,
         title: 'Comencen per CAP-',
@@ -403,7 +403,7 @@ const MORE: readonly ConnexionsPuzzle[] = [
     groups: [
       { level: 0, title: 'Salut', words: ['METGE', 'INFERMER', 'DENTISTA', 'FARMACÈUTIC'] },
       { level: 1, title: 'Oficis antics', words: ['SABATER', 'FERRER', 'TEIXIDOR', 'BOTER'] },
-      { level: 2, title: 'A l’escola', words: ['MESTRE', 'DIRECTOR', 'CONSERGE', 'BEDELL'] },
+      { level: 2, title: 'A l’escola', words: ['MESTRE', 'DIRECTOR', 'CONSERGE', 'BIDELL'] },
       { level: 3, title: 'Comencen per MAL-', words: ['MALSON', 'MALENTÈS', 'MALTEMPS', 'MALEÏT'] },
     ],
   },
@@ -461,7 +461,7 @@ const MORE: readonly ConnexionsPuzzle[] = [
   },
   {
     groups: [
-      { level: 0, title: 'Joguines', words: ['PILOTA', 'MUNYECA', 'PATINET', 'PEÇA'] },
+      { level: 0, title: 'Joguines', words: ['PILOTA', 'NINA', 'PATINET', 'PEÇA'] },
       { level: 1, title: 'Jocs de taula', words: ['PARXÍS', 'OCA', 'DAMES', 'ESCACS'] },
       { level: 2, title: 'Jocs de cartes', words: ['TRUC', 'MUS', 'BRISCA', 'POQUER'] },
       {
@@ -546,8 +546,8 @@ const MORE: readonly ConnexionsPuzzle[] = [
   {
     groups: [
       { level: 0, title: 'Insectes', words: ['FORMIGA', 'ABELLA', 'MOSCA', 'VESPA'] },
-      { level: 1, title: 'Aràcnids', words: ['ARANYA', 'ESCORPÍ', 'ÀCAR', 'GARRAPATA'] },
-      { level: 2, title: 'Rèptils', words: ['SERP', 'LLAGARTA', 'TORTUGA', 'CAMALEÓ'] },
+      { level: 1, title: 'Aràcnids', words: ['ARANYA', 'ESCORPÍ', 'ÀCAR', 'PAPARRA'] },
+      { level: 2, title: 'Rèptils', words: ['SERP', 'LLANGARDAIX', 'TORTUGA', 'CAMALEÓ'] },
       { level: 3, title: 'Comencen per COLL-', words: ['COLLAR', 'COLLITA', 'COLLIR', 'COLLADA'] },
     ],
   },
