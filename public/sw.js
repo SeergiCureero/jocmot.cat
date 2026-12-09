@@ -9,7 +9,7 @@ self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim(
 self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification('Ja tens els puzles d’avui 🧩', {
-      body: 'Paraula, Connexions, Fils i Mini t’esperen. No perdis la ratxa!',
+      body: 'Paraula, Connexions, Fils i Mini t’esperen a jocmot.cat. Toca aquí per jugar!',
       icon: '/icona-192.png',
       badge: '/icona-192.png',
       tag: 'puzles-del-dia',
