@@ -47,6 +47,13 @@ export default function SettingsPage() {
           }}
         />
 
+        <Toggle
+          label="Mostrar el botó de compartir a Agora"
+          description="En acabar una partida, et deixa compartir el resultat a Agora (agora-net.eu), la xarxa social europea i de codi obert. No cal cap compte ni se’n comparteix cap dada: s’obre Agora amb el text ja escrit."
+          checked={settings.showAgora}
+          onChange={(showAgora) => updateSettings({ showAgora })}
+        />
+
         <MotionChoice value={settings.motion} />
       </div>
     </div>

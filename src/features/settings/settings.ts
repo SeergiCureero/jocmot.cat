@@ -9,10 +9,17 @@ export interface Settings {
   vibration: boolean;
   /** 'system' = el que digui el sistema; 'reduce' = menys animacions; 'full' = totes. */
   motion: 'system' | 'reduce' | 'full';
+  /** Mostra el botó "Comparteix a Agora" en acabar una partida. */
+  showAgora: boolean;
 }
 
 const KEY = 'settings';
-const DEFAULTS: Settings = { highContrast: false, vibration: true, motion: 'system' };
+const DEFAULTS: Settings = {
+  highContrast: false,
+  vibration: true,
+  motion: 'system',
+  showAgora: true,
+};
 
 let current: Settings = { ...DEFAULTS, ...storage.get<Partial<Settings>>(KEY) };
 const listeners = new Set<() => void>();
