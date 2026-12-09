@@ -19,7 +19,9 @@ import { getTodayPuzzleNumber } from '@/games/puzzles';
 import { useGames } from '@/games/useGames';
 import { headline, summarize } from '@/games/summary';
 import type { GameMeta } from '@/games/types';
+import { buildAgoraText, shareToAgora, type AgoraOutcome } from '@/lib/agora';
 import { shareText } from '@/lib/share';
+import { useSettings } from '@/features/settings/settings';
 import type { ProgressRecord } from '@/services/backend';
 import Countdown from './Countdown';
 import GameIcon from './GameIcon';
@@ -38,7 +40,9 @@ interface Props {
 export default function ResultModal({ open, onClose, meta, puzzleNumber, result, preview }: Props) {
   const GAMES = useGames();
   const { user } = useAuth();
+  const { showAgora } = useSettings();
   const [copied, setCopied] = useState(false);
+  const [agora, setAgora] = useState<AgoraOutcome | null>(null);
   const [records, setRecords] = useState<ProgressRecord[] | null>(null);
   const isToday = puzzleNumber === getTodayPuzzleNumber();
 
@@ -79,6 +83,10 @@ export default function ResultModal({ open, onClose, meta, puzzleNumber, result,
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
+  }
+
+  async function shareAgora() {
+    setAgora(await shareToAgora(buildAgoraText(result.shareText)));
   }
 
   const stats = records ? computeStats(records.filter((r) => r.gameId === meta.id)) : null;
@@ -122,9 +130,35 @@ export default function ResultModal({ open, onClose, meta, puzzleNumber, result,
           >
             {result.shareText}
           </pre>
-          <Button className="min-h-12 w-full text-base" onClick={share}>
-            {copied ? 'Copiat!' : 'Compartir'}
-          </Button>
+          <div className={showAgora ? 'grid gap-2 sm:grid-cols-2' : undefined}>
+            <Button className="min-h-12 w-full text-base" onClick={share}>
+              {copied ? 'Copiat!' : 'Compartir'}
+            </Button>
+            {showAgora && (
+              <Button
+                variant="secondary"
+                className="min-h-12 w-full text-base"
+                onClick={shareAgora}
+              >
+                Comparteix a Agora
+              </Button>
+            )}
+          </div>
+          {showAgora && agora === 'opened' && (
+            <p className="text-center text-sm text-stone-600">
+              S’ha obert Agora en una pestanya nova. Allà el pots revisar i publicar.
+            </p>
+          )}
+          {showAgora && agora === 'copied' && (
+            <p className="text-center text-sm text-stone-600">
+              No s’ha pogut obrir Agora. Hem copiat el text: el pots enganxar allà.
+            </p>
+          )}
+          {showAgora && agora === 'failed' && (
+            <p className="text-center text-sm text-stone-600">
+              No s’ha pogut obrir Agora ni copiar el text. Prova el botó Compartir.
+            </p>
+          )}
           <p className="sr-only" aria-live="polite">
             {copied ? 'Resultat copiat' : ''}
           </p>

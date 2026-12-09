@@ -67,7 +67,7 @@ export default function EditorHome() {
         </p>
       ) : (
         <p className="mt-1 mb-6 text-sm text-stone-600">
-          Dissenya el teu puzle de Connexions, Fils o Mini, prova’l i proposa’l. L’equip de jocmot
+          Dissenya el teu puzle de Fils, Connexions o Mini, prova’l i proposa’l. L’equip de jocmot
           hi jugarà i, si li agrada, el publicarà perquè hi jugui tothom.
         </p>
       )}

@@ -103,15 +103,23 @@ function playedAllToday(app, userId, number) {
   return GAMES.every((g) => done.some((p) => p.getString('game') === g));
 }
 
-/** Cada hora: avisa els qui han triat aquesta hora (de Madrid) i encara no han jugat avui. */
+/** Cada mitja hora: avisa els qui han triat aquesta franja (hora de Madrid) i encara no han jugat avui. */
 function sendDailyReminders(app) {
   if (!publicKey()) return;
   const day = lib.madridDate(Date.now());
   const number = lib.puzzleNumberForDate(day);
-  const subs = app.findRecordsByFilter(COLLECTION, 'hour = {:h} && lastSent != {:d}', '', 0, 0, {
-    h: lib.madridHour(Date.now()),
-    d: day,
-  });
+  const subs = app.findRecordsByFilter(
+    COLLECTION,
+    'hour = {:h} && minute = {:m} && lastSent != {:d}',
+    '',
+    0,
+    0,
+    {
+      h: lib.madridHour(Date.now()),
+      m: new Date().getUTCMinutes() < 30 ? 0 : 30,
+      d: day,
+    },
+  );
   const due = [];
   const skipped = {};
   for (const sub of subs) {
@@ -132,9 +140,11 @@ function subscribe(app, user, body) {
   const endpoint = String((body && body.endpoint) || '');
   const keys = (body && body.keys) || {};
   const hour = Number(body && body.hour);
+  const minute = body && body.minute !== undefined ? Number(body.minute) : 0;
   if (!push.pushAudience(endpoint)) throw new BadRequestError('Aquest navegador no és compatible.');
   if (!Number.isInteger(hour) || hour < 0 || hour > 23)
     throw new BadRequestError('Hora no vàlida.');
+  if (minute !== 0 && minute !== 30) throw new BadRequestError('Hora no vàlida.');
 
   let sub = null;
   try {
@@ -153,6 +163,7 @@ function subscribe(app, user, body) {
   sub.set('p256dh', String(keys.p256dh || '').slice(0, 200));
   sub.set('auth', String(keys.auth || '').slice(0, 100));
   sub.set('hour', hour);
+  sub.set('minute', minute);
   app.save(sub);
 }
 

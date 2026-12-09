@@ -1,4 +1,6 @@
 import { useId, type ReactNode } from 'react';
+import { Link } from 'react-router';
+import { FEATURES } from '@/config/site';
 import { cn } from '@/lib/cn';
 import { updateSettings, useSettings, type Settings } from '@/features/settings/settings';
 
@@ -47,7 +49,30 @@ export default function SettingsPage() {
           }}
         />
 
+        <Toggle
+          label="Mostrar el botó de compartir a Agora"
+          description="En acabar una partida, et deixa compartir el resultat a Agora (agora-net.eu), la xarxa social europea i de codi obert. No cal cap compte ni se’n comparteix cap dada: s’obre Agora amb el text ja escrit."
+          checked={settings.showAgora}
+          onChange={(showAgora) => updateSettings({ showAgora })}
+        />
+
         <MotionChoice value={settings.motion} />
+
+        {FEATURES.accounts && (
+          <div className="p-4">
+            <p className="font-semibold">Avís diari</p>
+            <p className="text-sm text-stone-600">
+              Tria l’hora i t’avisem al mòbil o a l’ordinador si encara no has fet els puzles del
+              dia. L’avís t’obre jocmot.cat directament. Cal un compte, i es configura al perfil.
+            </p>
+            <Link
+              to="/compte"
+              className="mt-3 inline-flex min-h-11 items-center rounded-full border border-stone-300 bg-white px-5 text-sm font-semibold text-stone-800 transition-colors hover:bg-stone-100"
+            >
+              Configura l’avís
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   );
