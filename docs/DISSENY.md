@@ -11,8 +11,8 @@ Regles de disseny que s'han de seguir **sempre**, en qualsevol canvi de la inter
   | Joc        | Fons fosc de la icona | Variable                 |
   | ---------- | --------------------- | ------------------------ |
   | Paraula    | `#166534`             | `--color-joc-paraula`    |
-  | Connexions | `#6b21a8`             | `--color-joc-connexions` |
   | Fils       | `#075985`             | `--color-joc-fils`       |
+  | Connexions | `#6b21a8`             | `--color-joc-connexions` |
   | Mini       | `#92400e`             | `--color-joc-mini`       |
 
   Es mantenen els colors suaus actuals de `meta.ts` (`theme.bg`, `theme.soft`, `theme.text`) per a xips i fons.

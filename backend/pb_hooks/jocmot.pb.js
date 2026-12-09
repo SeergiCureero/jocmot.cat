@@ -796,8 +796,8 @@ routerAdd(
   $apis.requireAuth('users'),
 );
 
-// Cada hora en punt: els avisos de l'hora (de Madrid) que toca.
-cronAdd('jocmot_avisos', '0 * * * *', () => {
+// Cada mitja hora (:00 i :30): els avisos de la franja (de Madrid) que toca.
+cronAdd('jocmot_avisos', '0,30 * * * *', () => {
   require(`${__hooks}/jocmot_avisos.js`).sendDailyReminders($app);
 });
 

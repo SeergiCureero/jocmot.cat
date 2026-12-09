@@ -12,8 +12,8 @@ import { defineConfig, type Plugin } from 'vite';
  */
 const SHARE_PAGES = [
   { slug: 'paraula', name: 'Paraula', text: 'Endevina la paraula del dia en 6 intents.' },
-  { slug: 'connexions', name: 'Connexions', text: 'Troba els quatre grups de quatre paraules.' },
   { slug: 'fils', name: 'Fils', text: 'Segueix el fil de les lletres i troba el tema del dia.' },
+  { slug: 'connexions', name: 'Connexions', text: 'Troba els quatre grups de quatre paraules.' },
   { slug: 'mini', name: 'Mini', text: 'El minimot de cada dia: un mot encreuat de 5×5.' },
 ];
 

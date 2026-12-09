@@ -5,8 +5,11 @@ import { storage } from '@/lib/storage';
  * Avís diari amb notificacions Web Push. El servidor (backend/pb_hooks/jocmot_avisos.js)
  * envia l'avís a l'hora triada; el service worker (public/sw.js) el mostra.
  */
-const HOUR_KEY = 'avis:hora';
-export const DEFAULT_HOUR = 9;
+/** Franja triada, en minuts des de mitjanit (0-1410, de 30 en 30). */
+const SLOT_KEY = 'avis:franja';
+/** Clau antiga: només l'hora. */
+const OLD_HOUR_KEY = 'avis:hora';
+export const DEFAULT_SLOT = 9 * 60;
 
 export type PushSupport =
   | 'ok'
@@ -39,10 +42,12 @@ async function currentSubscription(): Promise<PushSubscription | null> {
   return (await reg?.pushManager.getSubscription()) ?? null;
 }
 
-/** Hora triada si aquest navegador té l'avís activat; null si no. */
-export async function enabledHour(): Promise<number | null> {
+/** Franja triada (minuts des de mitjanit) si aquest navegador té l'avís activat; null si no. */
+export async function enabledSlot(): Promise<number | null> {
   if (Notification.permission !== 'granted') return null;
-  return (await currentSubscription()) ? (storage.get<number>(HOUR_KEY) ?? DEFAULT_HOUR) : null;
+  if (!(await currentSubscription())) return null;
+  const old = storage.get<number>(OLD_HOUR_KEY);
+  return storage.get<number>(SLOT_KEY) ?? (old === null ? DEFAULT_SLOT : old * 60);
 }
 
 function keyBytes(base64url: string): Uint8Array<ArrayBuffer> {
@@ -59,7 +64,7 @@ function sameKey(a: ArrayBuffer | null, b: Uint8Array): boolean {
 }
 
 /** Activa l'avís (o en canvia l'hora). Llença un Error amb el motiu si no es pot. */
-export async function enablePush(hour: number): Promise<void> {
+export async function enablePush(slot: number): Promise<void> {
   const permission = await Notification.requestPermission();
   if (permission !== 'granted')
     throw new Error(
@@ -82,8 +87,12 @@ export async function enablePush(hour: number): Promise<void> {
         'No s’ha pogut activar l’avís en aquest navegador. Torna-ho a provar més tard.',
       );
     });
-  await backend.call('/avisos', { method: 'POST', body: { ...subscription.toJSON(), hour } });
-  storage.set(HOUR_KEY, hour);
+  await backend.call('/avisos', {
+    method: 'POST',
+    body: { ...subscription.toJSON(), hour: Math.floor(slot / 60), minute: slot % 60 },
+  });
+  storage.set(SLOT_KEY, slot);
+  storage.remove(OLD_HOUR_KEY);
 }
 
 export async function disablePush(): Promise<void> {
@@ -94,7 +103,8 @@ export async function disablePush(): Promise<void> {
       .catch(() => {});
     await subscription.unsubscribe();
   }
-  storage.remove(HOUR_KEY);
+  storage.remove(SLOT_KEY);
+  storage.remove(OLD_HOUR_KEY);
 }
 
 export const sendTestPush = () =>

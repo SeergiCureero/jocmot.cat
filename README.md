@@ -1,6 +1,6 @@
 # jocmot.cat
 
-Jocs de paraules diaris en català: **Paraula**, **Connexions**, **Fils**, **Mini** i **Fondària**.
+Jocs de paraules diaris en català: **Paraula**, **Fils**, **Connexions**, **Mini** i **Fondària**.
 
 | Joc | Ruta | Inspirat en | Carpeta |
 | --- | --- | --- | --- |
@@ -82,7 +82,7 @@ src/
 
 ## Editor de puzles
 
-A `/editor`, els editors del grup dissenyen, proven i revisen puzles de Connexions, Fils i Mini. Amb 1 aprovació, cada puzle es programa sol al primer dia lliure, i des del calendari es pot canviar de dia. Cal el backend (PocketBase). Veure [docs/EDITOR.md](docs/EDITOR.md).
+A `/editor`, els editors del grup dissenyen, proven i revisen puzles de Fils, Connexions i Mini. Amb 1 aprovació, cada puzle es programa sol al primer dia lliure, i des del calendari es pot canviar de dia. Cal el backend (PocketBase). Veure [docs/EDITOR.md](docs/EDITOR.md).
 
 ## Documentació
 

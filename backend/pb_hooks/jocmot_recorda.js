@@ -74,7 +74,7 @@ function render(name, days, link) {
 <div style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; max-width: 480px; margin: 0 auto; color: #1c1917;">
   <p style="font-size: 20px; font-weight: 800; margin: 0 0 24px;">jocmot<span style="color: #0f766e;">.cat</span></p>
   <h1 style="font-size: 20px; margin: 0 0 16px;">Hola, ${hi}! Et trobem a faltar</h1>
-  <p>Fa ${days} dies que no jugues. Avui hi ha quatre puzles nous esperant-te: Paraula, Connexions, Fils i Mini.</p>
+  <p>Fa ${days} dies que no jugues. Avui hi ha quatre puzles nous esperant-te: Paraula, Fils, Connexions i Mini.</p>
   <p><strong>Torna avui i et donem un cop de mà:</strong> amb l’<em>Empenta de bentornats</em>, cada joc del dia et suma +3 punts extra durant tres dies.</p>
   <p style="margin: 24px 0;"><a href="${SITE}" target="_blank" rel="noopener" style="background: #0f766e; color: #ffffff; padding: 12px 24px; border-radius: 9999px; text-decoration: none; font-weight: 600; display: inline-block;">Juga els puzles d’avui</a></p>
   <p style="margin-top: 32px; font-size: 13px; color: #78716c;">Només t’escrivim una vegada, quan fa uns dies que no hi ets. Si no vols rebre aquests correus, <a href="${link}" style="color: #78716c;">dona’t de baixa aquí</a> (sense haver d’entrar al compte) o desactiva’ls des del perfil.</p>

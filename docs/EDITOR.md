@@ -1,6 +1,6 @@
 # Editor de puzles (guia per al grup)
 
-A **jocmot.cat/editor** es dissenyen, es proven i es revisen puzles de **Connexions**, **Fils** i **Mini**.
+A **jocmot.cat/editor** es dissenyen, es proven i es revisen puzles de **Fils**, **Connexions** i **Mini**.
 
 - **Qualsevol persona amb compte** hi pot dissenyar i proposar puzles (✏️ _Crea_ a la capçalera). Veu només les seves propostes i els comentaris que hi fan els editors, i hi pot respondre. Pot tenir com a màxim 5 propostes pendents alhora.
 - Els **editors** (rol que dona l'administrador: veure [BACKEND.md](BACKEND.md#3-fer-editor-algú)) veuen totes les propostes, hi juguen, les aproven i les programen, i tenen el calendari.

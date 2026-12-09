@@ -103,7 +103,7 @@ Primer el servidor i després el frontend: la web antiga continua funcionant amb
 
 **Correu.** Els correus (recuperar la contrasenya, avís d'inici de sessió nou…) surten de `hola@jocmot.cat` a través de [Brevo](https://www.brevo.com) (pla gratuït, 300 correus al dia). El domini està verificat a Brevo amb registres DNS a Cloudflare (SPF, DKIM, DMARC). Les credencials SMTP només són al panell: _Settings → Mail settings_ (servidor `smtp-relay.brevo.com`, port 587). Les plantilles en català són a la migració `1761700000_correus.js`; l'enllaç per canviar la contrasenya porta a `jocmot.cat/compte/nova-contrasenya/:token`.
 
-**Avís diari (notificacions).** Cada hora en punt, el servidor envia una notificació Web Push als qui han triat aquella hora al perfil. No l'envia si aquell dia ja han acabat els quatre jocs, i n'envia com a màxim una al dia. El codi és a `pb_hooks/jocmot_avisos.js` i `jocmot_push.js`. Les notificacions van sense contingut, i el text el posa `public/sw.js`.
+**Avís diari (notificacions).** Cada mitja hora (:00 i :30), el servidor envia una notificació Web Push als qui han triat aquella franja al perfil (de 00:00 a 23:30, a intervals de 30 minuts). No l'envia si aquell dia ja han acabat els quatre jocs, i n'envia com a màxim una al dia. El codi és a `pb_hooks/jocmot_avisos.js` i `jocmot_push.js`. Les notificacions van sense contingut, i el text el posa `public/sw.js`.
 
 - Les signa amb una clau VAPID que només és al servidor, a `/opt/pocketbase/vapid/private.pem` (o al camí de la variable `JOCMOT_VAPID_KEY`), i fa servir `openssl`. Sense la clau, els avisos queden desactivats i la web no els ofereix.
 - Crear la clau (una sola vegada; si es canvia, tothom haurà de tornar a activar l'avís):

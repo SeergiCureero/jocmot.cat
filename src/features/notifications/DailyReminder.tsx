@@ -3,32 +3,35 @@ import Button from '@/components/ui/Button';
 import { INPUT } from '@/components/ui/styles';
 import { useToast } from '@/components/ui/Toast';
 import {
-  DEFAULT_HOUR,
+  DEFAULT_SLOT,
   disablePush,
-  enabledHour,
+  enabledSlot,
   enablePush,
   pushAvailable,
   pushSupport,
   sendTestPush,
 } from './push';
 
-const HOURS = Array.from({ length: 17 }, (_, i) => i + 7); // de 7:00 a 23:00
+/** Franjes de 30 minuts, de 00:00 a 23:30 (en minuts des de mitjanit). */
+const SLOTS = Array.from({ length: 48 }, (_, i) => i * 30);
+const label = (slot: number) =>
+  `${String(Math.floor(slot / 60)).padStart(2, '0')}:${String(slot % 60).padStart(2, '0')}`;
 
 /** Opció del perfil per rebre cada dia un avís quan hi ha puzles nous. */
 export default function DailyReminder() {
   const toast = useToast();
   const support = pushSupport();
   const [available, setAvailable] = useState<boolean | null>(null);
-  const [hour, setHour] = useState<number | null>(null);
-  const [chosen, setChosen] = useState(DEFAULT_HOUR);
+  const [slot, setSlot] = useState<number | null>(null);
+  const [chosen, setChosen] = useState(DEFAULT_SLOT);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     pushAvailable().then(async (ok) => {
       setAvailable(ok);
       if (!ok) return;
-      const h = await enabledHour();
-      setHour(h);
+      const h = await enabledSlot();
+      setSlot(h);
       if (h !== null) setChosen(h);
     });
   }, []);
@@ -45,16 +48,19 @@ export default function DailyReminder() {
     }
   };
 
-  const enable = (h: number) =>
-    run(async () => {
-      await enablePush(h);
-      setHour(h);
-    }, `Fet! T’avisarem cada dia a les ${h}:00.`);
+  const enable = (value: number) =>
+    run(
+      async () => {
+        await enablePush(value);
+        setSlot(value);
+      },
+      `Fet! T’avisarem cada dia a les ${label(value)}.`,
+    );
 
   const disable = () =>
     run(async () => {
       await disablePush();
-      setHour(null);
+      setSlot(null);
     }, 'Avís desactivat');
 
   const test = () =>
@@ -94,17 +100,17 @@ export default function DailyReminder() {
                 onChange={(e) => {
                   const h = Number(e.target.value);
                   setChosen(h);
-                  if (hour !== null) enable(h);
+                  if (slot !== null) enable(h);
                 }}
               >
-                {HOURS.map((h) => (
+                {SLOTS.map((h) => (
                   <option key={h} value={h}>
-                    {h}:00
+                    {label(h)}
                   </option>
                 ))}
               </select>
             </label>
-            {hour === null ? (
+            {slot === null ? (
               <Button disabled={busy} onClick={() => enable(chosen)}>
                 Activa l’avís
               </Button>

@@ -22,7 +22,7 @@ interface Feedback {
   user: { id: string; name: string };
 }
 
-const REPO_GAMES: GameId[] = ['paraula', 'connexions', 'fils', 'mini'];
+const REPO_GAMES: GameId[] = ['paraula', 'fils', 'connexions', 'mini'];
 
 const dayLabel = (iso: string) => {
   const [y, m, d] = iso.split('-').map(Number);
